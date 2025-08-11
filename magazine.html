@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Magazine - Latest News</title>
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f0f8ff; /* Light blue background */
+      color: #333;
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Arial', sans-serif;
+    }
+    a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    /* Header Section */
+    header {
+      background: linear-gradient(to right, #0066cc, #00bfff); /* Cool blue gradient */
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      position: relative;
+    }
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.5em;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #0066cc;
+      text-align: center;
+      padding: 15px 0;
+    }
+    .navbar a {
+      margin: 0 20px;
+      color: white;
+      font-size: 1.2em;
+    }
+    .navbar a:hover {
+      color: #f1c40f; /* Gold hover effect */
+    }
+
+    /* Language and Date/Time Display */
+    .top-options {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+    .language-selector, .current-time {
+      margin-left: 20px;
+      font-size: 1.1em;
+    }
+
+    /* Main Content */
+    .content-section {
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #ffffff; /* White background for articles */
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      max-width: 1200px;
+      transition: all 0.3s ease;
+    }
+    .content-section:hover {
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+    .content-section h2 {
+      margin-top: 15px;
+      color: #0066cc; /* Blue color for titles */
+    }
+    .content-section p {
+      font-size: 1.1em;
+      color: #555;
+    }
+    .content-section .read-more {
+      font-size: 1.1em;
+      color: #0066cc;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Footer Section */
+    footer {
+      background-color: #0066cc; /* Blue background for footer */
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 50px;
+    }
+    footer h3 {
+      margin-bottom: 15px;
+    }
+    footer a {
+      color: #f1c40f;
+      font-size: 1.1em;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Social Media */
+    .social-media {
+      margin-top: 20px;
+    }
+    .social-media a {
+      margin: 0 15px;
+      font-size: 1.5em;
+      color: white;
+    }
+    .social-media a:hover {
+      color: #f1c40f;
+    }
+
+    /* Subscription and Sign-in Options */
+    .subscription, .sign-in {
+      background: #ffffff;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      margin-top: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    .subscription input[type="email"], .sign-in input[type="text"], .sign-in input[type="password"] {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+      font-size: 1.1em;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .subscription button, .sign-in button {
+      background-color: #0066cc;
+      color: white;
+      padding: 10px 20px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .subscription button:hover, .sign-in button:hover {
+      background-color: #004d99; /* Darker blue on hover */
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar a {
+        font-size: 1em;
+      }
+      footer h3 {
+        font-size: 1.5em;
+      }
+      .content-section {
+        padding: 10px;
+      }
+      .top-options {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Modern Magazine</h1>
+    <p>Latest News and Updates</p>
+
+    <!-- Language and Date/Time Options -->
+    <div class="top-options">
+      <select class="language-selector">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
+      <div class="current-time" id="current-time"></div>
+    </div>
+  </header>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="#">Home</a>
+    <a href="#">Politics</a>
+    <a href="#">Tech</a>
+    <a href="#">Entertainment</a>
+    <a href="#">Business</a>
+    <a href="#">Sports</a>
+  </div>
+
+  <!-- Scrollable Content Sections -->
+  <div class="scroll-container">
+    <!-- Politics Section -->
+    <div class="content-section">
+      <h2>Politics in 2025</h2>
+      <p>Political discourse has been heating up across the country as leaders compete for votes...</p>
+      <span class="read-more">Read more...</span>
+    </div>
+
+    <!-- Tech Section -->
+    <div class="content-section">
+      <h2>Tech Innovations in 2025</h2>
+      <p>Artificial intelligence and robotics are set to change the way we work and live...</p>
+      <span class="read-more">Read more...</span>
+    </div>
+
+    <!-- Entertainment Section -->
+    <div class="content-section">
+      <h2>2025 Oscars Nominations</h2>
+      <p>The entertainment industry is buzzing with the announcement of the 2025 Academy Award nominees...</p>
+      <span class="read-more">Read more...</span>
+    </div>
+
+    <!-- Business Section -->
+    <div class="content-section">
+      <h2>Global Markets Outlook</h2>
+      <p>The global financial markets are poised for change with new economic policies and innovations...</p>
+      <span class="read-more">Read more...</span>
+    </div>
+
+    <!-- Sports Section -->
+    <div class="content-section">
+      <h2>Champions League Final - 2025</h2>
+      <p>The most awaited football event of the year is set to take place. Teams are battling for the top spot...</p>
+      <span class="read-more">Read more...</span>
+    </div>
+  </div>
+
+  <!-- Subscription Section -->
+  <div class="subscription">
+    <h3>Subscribe to our Newsletter</h3>
+    <input type="email" placeholder="Enter your email" />
+    <button>Subscribe</button>
+  </div>
+
+  <!-- Sign In Section -->
+  <div class="sign-in">
+    <h3>Sign In</h3>
+    <input type="text" placeholder="Username" />
+    <input type="password" placeholder="Password" />
+    <button>Sign In</button>
+  </div>
+
+ <!-- Footer Section -->
+<footer>
+  <h3>Contact Us</h3>
+  <p>For inquiries, please email us at: <a href="mailto:modernmag@gmail.com">modernmag@gmail.com</a></p>
+  <p>Contact Number: <strong>+91 84381 81760</strong></p>
+  <p>Follow us on:</p>
+  <div class="social-media">
+    <a href="https://www.instagram.com" target="_blank">Instagram</a> |
+    <a href="https://www.facebook.com" target="_blank">Facebook</a> |
+    <a href="https://t.me" target="_blank">Telegram</a> |
+    <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a> |
+    <a href="https://x.com" target="_blank">X</a> |
+    <a href="https://www.linkedin.com" target="_blank">LinkedIn</a> |
+    <a href="https://www.youtube.com" target="_blank">YouTube</a>
+  </div>
+  <p>&copy; 2025 Modern Magazine. All Rights Reserved.</p>
+  <p>Copyright Infringement: Unauthorized use or reproduction of content from this website is strictly prohibited and may lead to legal action.</p>
+</footer>
+
+
+</body>
+</html>
